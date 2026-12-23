@@ -2366,6 +2366,37 @@ section[style*="padding: var(--space-2xl)"] .container {
   margin-top: var(--space-md);
 }
 
+.about-photo {
+  float: right;
+  width: min(42%, 420px);
+  height: auto;
+  margin: 0 0 var(--space-lg) var(--space-xl);
+  border-radius: 0.75rem;
+}
+
+.about-intro .container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.work-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-lg);
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .about-photo {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 var(--space-lg);
+  }
+}
+
 .work-with-me ul {
   margin: 0 0 var(--space-md);
   padding-left: 1.25rem;
