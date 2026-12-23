@@ -4,6 +4,26 @@
 
 const articles = [
   {
+    id: "why-im-buying-a-baritone-acoustic-guitar",
+    slug: "why-im-buying-a-baritone-acoustic-guitar",
+    title: "Why I'm Buying a Baritone Acoustic Guitar in 2027",
+    excerpt: "Some of my favorite songs are too high for me, and a capo or tuning down ruins the riff. Here's how I plan to get them back.",
+    description: "Some of my favorite songs are too high for me, and a capo or tuning down ruins the riff. Here's why a baritone acoustic guitar is my answer, and what's on my list.",
+    category: "Gear & Technology",
+    subcategories: ["Guitars", "Singing"],
+    featured_image: "/images/articles/devin-frank-acoustic-guitar.jpg",
+    featured_image_alt: "Devin Frank singing and playing an acoustic guitar",
+    author: "Devin Frank",
+    publication_date: "2026-12-23",
+    updated_date: null,
+    reading_time: 6,
+    keywords: ["baritone acoustic guitar", "baritone guitar capo chart", "singing in a lower key", "Alvarez AEBT70ce", "Guild BT-258E", "Furch baritone"],
+    related_gear: ["taylor-gs-mini-e-koa-plus"],
+    related_articles: ["ev-evolve-50m-review", "your-setlist-shouldnt-survive-the-audience"],
+    preview_html: "/field-notes/why-im-buying-a-baritone-acoustic-guitar.html"
+  },
+
+  {
     id: "allen-heath-cq-20b-virtual-soundcheck-review",
     slug: "allen-heath-cq-20b-virtual-soundcheck-review",
     title: "Allen & Heath CQ-20B Review: The Virtual Soundcheck Feature That Changed My Workflow",
