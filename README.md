@@ -208,6 +208,9 @@ const songs = [
 - `tags` - Array of categories (e.g., "ballad", "rock", "sing-along")
 - `status` - "solo-ready", "in-development", or "available-by-arrangement"
 
+### After editing CSS or JS
+Browsers keep these files for up to 4 hours. Change the `?v=` number on the matching `<script>`/`<link>` tags so visitors get the new version right away.
+
 ### Events / Shows
 A Change of Plans shows come live from the Command Center (A Change of Plans > Gigs > Website > Publish), the same feed achangeofplansmusic.com uses. See `js/shows-source.js`. Nothing to edit here for those.
 
