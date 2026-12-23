@@ -1,27 +1,31 @@
 // Devin Frank Live - Main Script
 
-// Mobile Menu Toggle
+// Mobile Menu Toggle. The open state is the "active" class on <nav> (see css/styles.css).
 function initMobileMenu() {
   const menuToggle = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
+  const nav = document.querySelector('header nav');
   
-  if (!menuToggle || !navMenu) return;
+  if (!menuToggle || !nav) return;
   
-  menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
+  const setOpen = open => {
+    nav.classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '✕' : '☰';
+  };
+  
+  menuToggle.addEventListener('click', () => setOpen(!nav.classList.contains('active')));
+  
+  // Close when a link is followed, on a tap outside the header, or with Escape
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
   });
-  
-  // Close menu when a link is clicked
-  navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('active');
-    });
-  });
-  
-  // Close menu when clicking outside
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('header')) {
-      navMenu.classList.remove('active');
+    if (!e.target.closest('header')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('active')) {
+      setOpen(false);
+      menuToggle.focus();
     }
   });
 }

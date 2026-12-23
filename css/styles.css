@@ -323,9 +323,12 @@ nav {
   color: var(--color-accent-copper);
 }
 
-@media (max-width: 768px) {
+/* 1000px: below this the full menu no longer fits on one line */
+@media (max-width: 1000px) {
   .menu-toggle {
     display: block;
+    min-width: 48px;
+    min-height: 48px;
   }
   
   nav {
@@ -334,29 +337,41 @@ nav {
     left: 0;
     right: 0;
     background-color: var(--color-bg-elevated);
-    border-bottom: 1px solid var(--color-border-light);
     max-height: 0;
     overflow: hidden;
-    transition: max-height var(--transition-base);
+    visibility: hidden;
+    transition: max-height var(--transition-base), visibility var(--transition-base);
   }
   
   nav.active {
-    max-height: 500px;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    visibility: visible;
+    border-bottom: 1px solid var(--color-border-light);
+    box-shadow: 0 12px 24px rgba(36, 33, 31, 0.12);
   }
   
   .nav-menu {
     flex-direction: column;
     gap: 0;
-    padding: var(--space-lg) var(--space-md);
+    width: 100%;
+    margin: 0;
+    padding: var(--space-sm) var(--space-lg);
   }
   
   .nav-menu li {
-    padding: var(--space-md) 0;
     border-bottom: 1px solid var(--color-border-light);
   }
   
   .nav-menu li:last-child {
     border-bottom: none;
+  }
+  
+  .nav-menu a {
+    display: block;
+    padding: 0.8rem 0;
+    font-size: 1.05rem;
   }
   
   .nav-menu a::after {
@@ -543,6 +558,9 @@ section {
 }
 
 .article-header {
+  /* It is a <header> too: undo the site header's sticky position so it stays under the menu */
+  position: static;
+  z-index: auto;
   margin-bottom: var(--space-xl);
 }
 
