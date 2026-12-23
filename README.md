@@ -21,6 +21,7 @@ devinfranklive/
 ├── about.html                           # About (working musician + content creator positioning)
 ├── hire-devin.html                      # Booking overview (formerly book.html)
 ├── gear.html                            # Gear directory with filtering
+├── work-with-me.html                    # For music gear companies
 ├── disclosures.html                     # Privacy, affiliate, editorial policies
 │
 ├── field-notes/                         # Field Notes articles
@@ -43,6 +44,7 @@ devinfranklive/
 │   └── styles.css                       # Main stylesheet
 │
 ├── js/
+│   ├── shows-source.js                  # Live show schedule from the Command Center
 │   ├── main.js                          # Core functionality (menu, forms, events, rendering)
 │   └── songs.js                         # Song list rendering & filtering
 │
@@ -51,7 +53,7 @@ devinfranklive/
 │   ├── gear.js                          # Gear directory data (EDIT THIS)
 │   ├── currently-working-on.js          # Homepage "Currently Working On" items (EDIT THIS)
 │   ├── songs.js                         # Song repertoire data (EDIT THIS)
-│   └── events.js                        # Upcoming events data (EDIT THIS)
+│   └── events.js                        # Solo shows, plus a backup list
 │
 ├── images/                              # Images folder (for real photos when added)
 │
@@ -207,7 +209,9 @@ const songs = [
 - `status` - "solo-ready", "in-development", or "available-by-arrangement"
 
 ### Events / Shows
-Edit upcoming events in `data/events.js`:
+A Change of Plans shows come live from the Command Center (A Change of Plans > Gigs > Website > Publish), the same feed achangeofplansmusic.com uses. See `js/shows-source.js`. Nothing to edit here for those.
+
+To list any other show, such as a solo date, add it to `data/events.js` with a different `performer`:
 ```javascript
 const events = [
   {

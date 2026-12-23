@@ -2,104 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://devinfranklive.com/</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://devinfranklive.com/field-notes/</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/field-notes/what-venues-actually-want.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://devinfranklive.com/field-notes/allen-heath-cq-20b-virtual-soundcheck-review</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/field-notes/your-setlist-shouldnt-survive-the-audience.html</loc>
-    <lastmod>2026-09-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://devinfranklive.com/field-notes/ev-evolve-50m-review</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/field-notes/ev-evolve-50m-review.html</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://devinfranklive.com/field-notes/your-setlist-shouldnt-survive-the-audience</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/field-notes/allen-heath-cq-20b-virtual-soundcheck-review.html</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://devinfranklive.com/field-notes/what-venues-actually-want</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/gear.html</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://devinfranklive.com/gear</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/about.html</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://devinfranklive.com/shows</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/hire-devin.html</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://devinfranklive.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/disclosures.html</loc>
-    <lastmod>2025-01-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://devinfranklive.com/work-with-me</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/restaurants-wineries.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://devinfranklive.com/disclosures</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://devinfranklive.com/weddings.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://devinfranklive.com/hire-devin</loc>
   </url>
   <url>
-    <loc>https://devinfranklive.com/churches.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://devinfranklive.com/restaurants-wineries</loc>
   </url>
   <url>
-    <loc>https://devinfranklive.com/festivals.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://devinfranklive.com/weddings</loc>
   </url>
   <url>
-    <loc>https://devinfranklive.com/songs.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://devinfranklive.com/churches</loc>
   </url>
   <url>
-    <loc>https://devinfranklive.com/shows.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://devinfranklive.com/festivals</loc>
   </url>
   <url>
-    <loc>https://devinfranklive.com/contact.html</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://devinfranklive.com/songs</loc>
+  </url>
+  <url>
+    <loc>https://devinfranklive.com/contact</loc>
   </url>
 </urlset>

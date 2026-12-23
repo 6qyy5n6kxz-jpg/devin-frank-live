@@ -2266,6 +2266,111 @@ section[style*="padding: var(--space-2xl)"] .container {
   }
 }
 
+/* Shows: year shown for dates outside the current year, and the "show all" button */
+.event-date-year {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.events-more {
+  display: block;
+  margin: 0 auto var(--space-xl);
+}
+
+/* End of every article: newsletter signup and related articles */
+.article-signup {
+  color: var(--color-text-inverse);
+  background-color: var(--color-bg-dark);
+  padding: var(--space-xl) var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.article-signup-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.article-signup h2,
+.article-signup p,
+.article-signup a {
+  color: var(--color-text-inverse);
+}
+
+.article-signup .fcn-form button {
+  color: #fff;
+}
+
+.article-signup .article-signup-privacy {
+  margin: var(--space-md) 0 0;
+  font-size: 0.85rem;
+}
+
+.article-signup-privacy a {
+  text-decoration: underline;
+}
+
+.related-notes {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.related-notes h2 {
+  font-size: 1.6rem;
+}
+
+.related-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-lg);
+}
+
+.related-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.related-note:hover,
+.related-note:focus-visible {
+  border-color: var(--color-accent-copper);
+}
+
+.related-note-category {
+  font-size: 0.8rem;
+  color: var(--color-accent-copper);
+}
+
+.related-note-title {
+  font-family: var(--font-family-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.related-note-excerpt {
+  font-size: 0.95rem;
+}
+
+/* About opening and Work With Me */
+.about-intro .container p + p {
+  margin-top: var(--space-md);
+}
+
+.work-with-me ul {
+  margin: 0 0 var(--space-md);
+  padding-left: 1.25rem;
+}
+
 /* Print Styles */
 @media print {
   header,

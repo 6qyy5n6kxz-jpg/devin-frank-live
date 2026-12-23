@@ -66,19 +66,16 @@ function formatPerformerBadge(performer) {
   return performer.toUpperCase();
 }
 
-// Compare dates (for sorting events)
-function compareDates(dateString1, dateString2) {
-  const date1 = new Date(dateString1);
-  const date2 = new Date(dateString2);
-  return date1 - date2;
-}
+// Load and render events (see js/shows-source.js for where they come from)
+const COLLAPSED_SHOW_COUNT = 8;
 
-// Load and render events
-function renderEvents() {
+async function renderEvents() {
   const eventsContainer = document.getElementById('events-list');
-  if (!eventsContainer) return;
-  
-  if (typeof events === 'undefined' || events.length === 0) {
+  if (!eventsContainer || !window.DevinShows) return;
+  const esc = window.DevinShows.escapeHtml;
+  const shows = await window.DevinShows.load();
+
+  if (shows.length === 0) {
     eventsContainer.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">♪</div>
@@ -88,77 +85,54 @@ function renderEvents() {
     `;
     return;
   }
-  
-  // Get today's date in YYYY-MM-DD format for comparison
-  const today = new Date();
-  const todayString = today.getFullYear() + '-' + 
-                      String(today.getMonth() + 1).padStart(2, '0') + '-' + 
-                      String(today.getDate()).padStart(2, '0');
-  
-  // Filter public events, exclude past events, and sort by date
-  const publicEvents = events
-    .filter(event => event.isPublic !== false && event.date >= todayString)
-    .sort((a, b) => compareDates(a.date, b.date));
-  
-  if (publicEvents.length === 0) {
-    eventsContainer.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">♪</div>
-        <h3>No Upcoming Shows</h3>
-        <p>Check back soon for upcoming performances. Contact Devin to book an event.</p>
-      </div>
-    `;
-    return;
-  }
-  
-  eventsContainer.innerHTML = publicEvents.map(event => {
+
+  const currentYear = String(new Date().getFullYear());
+  eventsContainer.innerHTML = shows.map((event, index) => {
     const { month, day } = getDateParts(event.date);
-    
-    // Build performer badge HTML
-    let performerBadgeHtml = '';
-    if (event.performer) {
-      const performerDisplay = formatPerformerBadge(event.performer);
-      performerBadgeHtml = `<div class="event-performer-badge">${performerDisplay}</div>`;
-    }
-    
-    // Build venue HTML (with optional link)
-    let venueHtml = `<span class="event-venue-title">${event.venue}</span>`;
-    if (event.venueUrl) {
-      venueHtml = `<a href="${event.venueUrl}" target="_blank" rel="noopener noreferrer" class="event-venue-title event-venue-link">${event.venue}</a>`;
-    }
-    
-    // Build tickets button
-    let ticketsHtml = '';
-    if (event.ticketsUrl) {
-      ticketsHtml = `<a href="${event.ticketsUrl}" target="_blank" rel="noopener noreferrer" class="event-action-link">Get Tickets →</a>`;
-    }
-    
+    const year = event.date.slice(0, 4);
+    const performerBadge = event.performer
+      ? `<div class="event-performer-badge">${esc(formatPerformerBadge(event.performer))}</div>` : '';
+    const venue = event.venueUrl
+      ? `<a href="${esc(event.venueUrl)}" target="_blank" rel="noopener noreferrer" class="event-venue-title event-venue-link">${esc(event.venue)}</a>`
+      : `<span class="event-venue-title">${esc(event.venue)}</span>`;
+    const meta = [
+      event.time && `<span class="event-time">${esc(event.time)}</span>`,
+      event.city && `<span class="event-city">${esc(event.city)}</span>`
+    ].filter(Boolean).join('<span class="event-separator">·</span>');
+
     return `
-      <div class="event-card">
+      <div class="event-card"${index >= COLLAPSED_SHOW_COUNT ? ' hidden' : ''}>
         <div class="event-card-container">
           <div class="event-date-column">
             <div class="event-date-month">${month}</div>
             <div class="event-date-day">${day}</div>
+            ${year !== currentYear ? `<div class="event-date-year">${year}</div>` : ''}
           </div>
           <div class="event-content-column">
-            ${performerBadgeHtml}
+            ${performerBadge}
             <div class="event-venue-section">
-              ${venueHtml}
+              ${venue}
             </div>
-            <div class="event-meta">
-              <span class="event-time">${event.time}</span>
-              <span class="event-separator">·</span>
-              <span class="event-city">${event.city}</span>
-            </div>
-            ${event.description ? `<p class="event-description">${event.description}</p>` : ''}
-            <div class="event-actions">
-              ${ticketsHtml}
-            </div>
+            <div class="event-meta">${meta}</div>
+            ${event.description ? `<p class="event-description">${esc(event.description)}</p>` : ''}
+            ${event.ticketsUrl ? `<div class="event-actions"><a href="${esc(event.ticketsUrl)}" target="_blank" rel="noopener noreferrer" class="event-action-link">Get Tickets →</a></div>` : ''}
           </div>
         </div>
       </div>
     `;
   }).join('');
+
+  if (shows.length > COLLAPSED_SHOW_COUNT) {
+    const moreButton = document.createElement('button');
+    moreButton.type = 'button';
+    moreButton.className = 'btn btn-secondary events-more';
+    moreButton.textContent = `Show all ${shows.length} upcoming shows`;
+    moreButton.addEventListener('click', () => {
+      eventsContainer.querySelectorAll('.event-card[hidden]').forEach(card => { card.hidden = false; });
+      moreButton.remove();
+    });
+    eventsContainer.appendChild(moreButton);
+  }
 }
 
 // Song list filtering

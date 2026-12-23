@@ -10,15 +10,6 @@
     gtag('config', 'G-TX9J7XCJGN');
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TX9J7XCJGN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TX9J7XCJGN');
-  </script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Field Notes - A working musician's guide to live performance, gear, sound, and music business. Real-world insights from the gig.">
@@ -31,9 +22,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devinfranklive.com/field-notes/">
   <meta property="og:image" content="https://devinfranklive.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://devinfranklive.com/images/og-image.png">
   
   <title>Field Notes - Devin Frank Live</title>
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='90' font-family='serif' font-weight='bold' fill='%23d4a574'>♪</text></svg>">
   
   <script type="application/ld+json">
@@ -446,7 +440,13 @@
     <!-- Latest Field Note -->
     <section class="featured-article-section">
       <div id="featured-article-container">
-        <!-- Populated by JavaScript -->
+        <!-- Plain list for search engines and readers without JavaScript; replaced by the cards built from data/articles.js. Add new articles here too. -->
+        <ul>
+          <li><a href="allen-heath-cq-20b-virtual-soundcheck-review.html">Allen &amp; Heath CQ-20B Review: The Virtual Soundcheck Feature That Changed My Workflow</a></li>
+          <li><a href="ev-evolve-50m-review.html">EVOLVE 50M Review: The PA I Keep Taking to Gigs</a></li>
+          <li><a href="your-setlist-shouldnt-survive-the-audience.html">Your Setlist Shouldn't Survive the Audience</a></li>
+          <li><a href="what-venues-actually-want.html">What Venues Actually Want From Musicians</a></li>
+        </ul>
       </div>
     </section>
 
@@ -462,7 +462,7 @@
     <section class="follow-the-journey">
       <h2>Follow the Journey</h2>
       <p>Get new Field Notes, gear observations, gig lessons, and behind-the-scenes updates from a working musician.</p>
-      <a href="../#newsletter-form" class="btn btn-primary">Subscribe to Field Notes</a>
+      <a href="../#newsletter-signup" class="btn btn-primary">Subscribe to Field Notes</a>
     </section>
   </main>
 
@@ -484,6 +484,7 @@
             <li><a href="../about.html">About Devin</a></li>
             <li><a href="../songs.html">Song List</a></li>
             <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../work-with-me.html">Work With Me</a></li>
             <li><a href="../disclosures.html">Disclosures</a></li>
           </ul>
         </div>
@@ -552,7 +553,7 @@
       );
       const featured = sortedArticles[0];
       
-      const pubDate = new Date(featured.publication_date).toLocaleDateString('en-US', { 
+      const pubDate = new Date(featured.publication_date + 'T00:00:00').toLocaleDateString('en-US', { 
         year: 'numeric', 
         month: 'long', 
         day: 'numeric' 
@@ -633,7 +634,7 @@
             </h3>
             <p class="article-card-excerpt">${article.excerpt}</p>
             <div class="article-card-meta">
-              <span>${new Date(article.publication_date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              <span>${new Date(article.publication_date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
               <span>${article.reading_time} min read</span>
             </div>
             <a href="${article.preview_html}" class="article-card-read-more">Read Article →</a>

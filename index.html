@@ -10,15 +10,6 @@
     gtag('config', 'G-TX9J7XCJGN');
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TX9J7XCJGN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TX9J7XCJGN');
-  </script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Working musician sharing real-world Field Notes on live performance, sound, gear, and the business of music. Piano and acoustic guitar for Northwest Ohio venues, weddings, and events.">
@@ -37,11 +28,13 @@
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://devinfranklive.com/images/og-image.png">
   <meta name="twitter:title" content="Devin Frank Live - Working Musician">
   <meta name="twitter:description" content="Real-world Field Notes on live performance, sound, gear, and music business.">
   
   <title>Devin Frank Live - Working Musician</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="Field Notes" href="/field-notes/feed.xml">
   
   <!-- Favicon and web app manifest -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='90' font-family='serif' font-weight='bold' fill='%23d4a574'>♪</text></svg>">
@@ -51,20 +44,23 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MusicGroup",
-    "name": "Devin Frank Live",
-    "url": "https://devinfranklive.com",
-    "image": "https://devinfranklive.com/images/og-image.png",
-    "description": "Live piano and acoustic guitar performances for weddings, restaurants, churches, and events.",
-    "sameAs": [],
-    "areaServed": {
-      "@type": "City",
-      "name": "Findlay, Ohio"
-    },
-    "performer": {
-      "@type": "Person",
-      "name": "Devin Frank"
-    }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://devinfranklive.com/#devin",
+        "name": "Devin Frank",
+        "url": "https://devinfranklive.com/about",
+        "jobTitle": "Musician, sound engineer and venue owner",
+        "knowsAbout": ["Live sound", "Digital mixers", "Column PA systems", "Stage piano", "Acoustic guitar"],
+        "memberOf": {"@type": "MusicGroup", "name": "A Change of Plans", "url": "https://achangeofplansmusic.com/"}
+      },
+      {
+        "@type": "WebSite",
+        "name": "Devin Frank Live",
+        "url": "https://devinfranklive.com/",
+        "publisher": {"@id": "https://devinfranklive.com/#devin"}
+      }
+    ]
   }
   </script>
 </head>
@@ -113,7 +109,8 @@
           <a href="field-notes/" class="btn btn-secondary" style="white-space: nowrap;" id="browse-all-btn">Browse All →</a>
         </div>
         <div id="featured-articles" style="margin-bottom: 0;">
-          <!-- Populated by JavaScript -->
+          <!-- Replaced by JavaScript with the newest article -->
+          <p><a href="field-notes/allen-heath-cq-20b-virtual-soundcheck-review.html">Allen &amp; Heath CQ-20B Review: The Virtual Soundcheck Feature That Changed My Workflow</a></p>
         </div>
       </div>
     </section>
@@ -275,6 +272,7 @@
             <li><a href="about.html">About Devin</a></li>
             <li><a href="songs.html">Song List</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="work-with-me.html">Work With Me</a></li>
             <li><a href="disclosures.html">Disclosures</a></li>
           </ul>
         </div>
@@ -290,7 +288,7 @@
         <div class="footer-section">
           <h3>More</h3>
           <ul>
-            <li><a href="field-notes/">Subscribe to Field Notes</a></li>
+            <li><a href="index.html#newsletter-signup">Subscribe to Field Notes</a></li>
             <li><a href="disclosures.html">Disclosures & Privacy</a></li>
             <li>Email: <a href="mailto:mockingbirddevin@gmail.com">mockingbirddevin@gmail.com</a></li>
           </ul>
@@ -308,6 +306,7 @@
   <script src="data/articles.js"></script>
   <script src="data/currently-working-on.js"></script>
   <script src="data/events.js"></script>
+  <script src="js/shows-source.js"></script>
   <script>
     // Render featured articles (up to 3 most recent)
     function renderFeaturedArticles() {
@@ -326,14 +325,14 @@
       if (browseDesktop) browseDesktop.style.display = 'block';
       
       const article = featured[0];
-      const pubDate = new Date(article.publication_date).toLocaleDateString('en-US', { 
+      const pubDate = new Date(article.publication_date + 'T00:00:00').toLocaleDateString('en-US', { 
         year: 'numeric', 
         month: 'long', 
         day: 'numeric' 
       });
       
       container.innerHTML = `
-        <article style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: stretch; max-width: 1000px; margin: 0 auto;">
+        <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-xl); align-items: stretch; max-width: 1000px; margin: 0 auto;">
           <div style="display: flex; align-items: center; overflow: hidden; border-radius: var(--border-radius);">
             <img src="${article.featured_image}" alt="${article.featured_image_alt}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
           </div>
@@ -405,54 +404,31 @@
       });
     }
 
-    // Render a preview of upcoming events on homepage
-    function renderEventPreview() {
-      if (typeof events === 'undefined' || events.length === 0) {
-        document.getElementById('upcoming-shows-section').style.display = 'none';
-        return;
-      }
-      
-      const publicEvents = events
-        .filter(event => event.isPublic !== false)
-        .sort((a, b) => new Date(a.date) - new Date(b.date))
-        .slice(0, 3);
-      
-      if (publicEvents.length === 0) {
-        document.getElementById('upcoming-shows-section').style.display = 'none';
-        return;
-      }
-      
-      const eventsList = document.querySelector('#events-list-preview');
-      if (!eventsList) return;
-      
-      document.getElementById('upcoming-shows-section').style.display = 'block';
-      
-      eventsList.innerHTML = publicEvents.map(event => {
-        const date = new Date(event.date + 'T00:00:00').toLocaleDateString('en-US', { 
-          weekday: 'short', 
-          year: 'numeric', 
-          month: 'short', 
-          day: 'numeric' 
+    // Next three shows, live from the Command Center (see js/shows-source.js)
+    async function renderEventPreview() {
+      const section = document.getElementById('upcoming-shows-section');
+      const eventsList = document.getElementById('events-list-preview');
+      if (!section || !eventsList || !window.DevinShows) return;
+      const esc = window.DevinShows.escapeHtml;
+      const shows = (await window.DevinShows.load()).slice(0, 3);
+      if (shows.length === 0) return; // the section stays hidden
+
+      eventsList.innerHTML = shows.map(event => {
+        const date = new Date(event.date + 'T00:00:00').toLocaleDateString('en-US', {
+          weekday: 'short',
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
         });
-        
-        let venueHtml = `<span class="event-venue">${event.venue}</span>`;
-        if (event.venueUrl) {
-          venueHtml = `<a href="${event.venueUrl}" target="_blank" rel="noopener noreferrer" class="event-venue">${event.venue}</a>`;
-        }
-        
         return `
-          <div class="event-card" style="margin-bottom: var(--spacing-lg);">
-            <div class="event-header">
-              <div>
-                <div class="event-date">${date}</div>
-                <div class="event-location">${event.time} · ${event.city}</div>
-              </div>
-              <span class="event-type">${event.eventType}</span>
-            </div>
-            <div>${venueHtml}</div>
+          <div class="event-card">
+            <div class="event-date">${date}</div>
+            <div class="event-venue-title">${esc(event.venue)}</div>
+            <div class="event-location">${[event.time, event.city, event.performer].filter(Boolean).map(esc).join(' · ')}</div>
           </div>
         `;
       }).join('');
+      section.style.display = 'block';
     }
     
     // Initialize on page load
