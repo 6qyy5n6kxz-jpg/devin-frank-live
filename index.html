@@ -320,7 +320,7 @@
     </div>
   </footer>
   
-  <script src="data/articles.js?v=20261229d"></script>
+  <script src="data/articles.js?v=20261229e"></script>
   <script src="data/currently-working-on.js?v=20261223"></script>
   <script src="data/events.js?v=20261223"></script>
   <script src="js/shows-source.js?v=c4f97c310089"></script>
@@ -351,7 +351,7 @@
       container.innerHTML = `
         <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-xl); align-items: stretch; max-width: 1000px; margin: 0 auto;">
           <div style="display: flex; align-items: center; overflow: hidden; border-radius: var(--border-radius);">
-            ${article.webp ? '<picture style="display:contents"><source type="image/webp" sizes="(max-width: 700px) 94vw, 600px" srcset="' + article.webp + '">' : ''}<img src="${article.featured_image}" alt="${article.featured_image_alt}" style="width: 100%; height: 100%; object-fit: cover; display: block;">${article.webp ? '</picture>' : ''}
+            ${article.webp ? '<picture style="display:contents"><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 64px), 530px" srcset="' + article.webp + '">' : ''}<img src="${article.featured_image}" alt="${article.featured_image_alt}" style="width: 100%; height: 100%; object-fit: cover; display: block;">${article.webp ? '</picture>' : ''}
           </div>
           <div style="display: flex; flex-direction: column; justify-content: flex-start;">
             <div style="display: flex; gap: var(--space-md); margin-bottom: var(--space-lg); font-size: 0.9rem; color: var(--color-text-secondary); flex-wrap: wrap;">

@@ -560,7 +560,10 @@
         return `
           <div class="gear-card" data-product-id="${item.id}">
             <div class="gear-card-image-container">
-              <img src="${item.image}" alt="${item.imageAlt}" class="gear-card-image" loading="lazy">
+              <picture style="display:contents">
+                ${['/images/gear/evolve-50m.png', '/images/gear/cq-20b.png'].includes(item.image) ? '<source type="image/webp" srcset="' + item.image.replace('.png','.webp') + '">' : ''}
+                <img src="${item.image}" alt="${item.imageAlt}" class="gear-card-image" loading="lazy">
+              </picture>
             </div>
             <div class="gear-card-content">
               <div class="gear-card-brand">${item.brand}</div>
