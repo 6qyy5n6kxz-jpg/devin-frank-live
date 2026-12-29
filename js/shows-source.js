@@ -34,8 +34,8 @@
         .map(event => ({
           date: event.date,
           startsAt: event.startsAt,
-          time: event.time,
-          venue: event.title,
+          time: String(event.time ?? '').replace(/\s*[-–]\s*(?=\d{1,2}:\d{2})/g, ' – '),
+          venue: String(event.title ?? '').replace(/\bA Change\. of Plans\b/g, 'A Change of Plans'),
           eventType: event.eventType,
           performer: DUO,
           description: event.description
