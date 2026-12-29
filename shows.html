@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://devinfranklive.com/images/og-image.png">
   
   <title>Upcoming Shows | Devin Frank &amp; A Change of Plans</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261223c">
+  <link rel="stylesheet" href="css/styles.css?v=20261229d">
   <link rel="alternate" type="application/rss+xml" title="Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='90' font-family='serif' font-weight='bold' fill='%23d4a574'>♪</text></svg>">
   
@@ -49,6 +49,16 @@
   ]
 }</script>
 <meta name="robots" content="max-image-preview:large">
+  <style>
+    /* The feed replaces this block. Reserve the first screen until dates arrive. */
+    .schedule-pending { min-height: 100vh; min-height: 100svh; }
+    .schedule-pending::after {
+      content: ""; display: block; height: 12rem; margin-top: 2rem;
+      border: 1px solid var(--color-border-light); border-radius: .75rem;
+      background: var(--color-bg-elevated); box-shadow: 0 14rem var(--color-bg-elevated);
+    }
+  </style>
+  <noscript><style>.schedule-pending { min-height: 0; } .schedule-pending::after, .schedule-pending [role="status"] { display:none; }</style></noscript>
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -81,8 +91,11 @@
     </section>
     
     <section class="container">
-      <div id="events-list">
-        <p>For duo dates, see the <a href="https://achangeofplansmusic.com/shows/">A Change of Plans schedule</a>.</p>
+      <div id="events-list" aria-label="Upcoming performances" role="region">
+        <div class="schedule-pending">
+          <p role="status">Loading upcoming shows…</p>
+          <p>For duo dates, see the <a href="https://achangeofplansmusic.com/shows/">A Change of Plans schedule</a>.</p>
+        </div>
         
       </div>
     </section>

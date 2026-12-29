@@ -11,12 +11,12 @@
   /* Text Colors */
   --color-text-primary: #25221F;    /* Deep charcoal */
   --color-text-secondary: #625B54;  /* Warm gray-brown */
-  --color-text-light: #8B8178;      /* Light warm gray */
+  --color-text-light: #635950;      /* Light warm gray */
   --color-text-inverse: #F4F0E8;    /* Light text on dark backgrounds */
   
   /* Accent Colors */
-  --color-accent-copper: #A9683A;   /* Muted copper/burnt caramel */
-  --color-accent-copper-hover: #8E552F;
+  --color-accent-copper: #80431F;   /* Muted copper/burnt caramel */
+  --color-accent-copper-hover: #623115;
   --color-accent-gold: #C39562;     /* Warm muted gold */
   --color-accent-gold-hover: #B08452;
   
@@ -140,14 +140,14 @@ p {
 }
 
 a {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-copper);
   text-decoration: none;
   transition: color var(--transition-fast);
   font-weight: 500;
 }
 
 a:hover {
-  color: var(--color-accent-amber);
+  color: var(--color-accent-copper-hover);
 }
 
 a:focus {
@@ -1085,7 +1085,7 @@ textarea {
   color: var(--color-bg-dark);
 }
 
-.trust-point h4 {
+.trust-point h3, .trust-point h4 {
   margin-top: 0;
 }
 
@@ -1413,7 +1413,7 @@ footer {
   text-align: center;
 }
 
-.value-item h4 {
+.value-item h3, .value-item h4 {
   font-size: 1rem;
   color: var(--color-text-primary);
   font-weight: 600;
@@ -2433,3 +2433,20 @@ section[style*="padding: var(--space-2xl)"] .container {
     color: black;
   }
 }
+
+/* Keep controls and text legible on parchment and charcoal. */
+main p a:not(.btn), .review-wrap li a, .article-body li a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+main .review-meta { opacity: 1; }
+main .song-table th, main .tag, main .article-card-read-more { color: var(--color-accent-copper); }
+main .gear-card-status.current { color: #225634; }
+main .gear-card-status.backup { color: #254e6a; }
+main .gear-card-status.evaluating { color: #75401d; }
+.footer-credit p, .footer-credit p a { color: #eadfd3 !important; }
+.article-signup a, .section-dark a:not(.btn), footer a:hover { color: #edc799; }
+.article-signup .fcn-line button { background: #80431f !important; color: #fff !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+a.skip-to-content:not(:focus) { transform: translateY(-100%); }
+a.skip-to-content:focus { top: 0; }

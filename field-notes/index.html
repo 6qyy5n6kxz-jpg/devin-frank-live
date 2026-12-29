@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://devinfranklive.com/images/og-image.png">
   
   <title>Field Notes | Live Sound, Music Gear &amp; Gig Tips by Devin Frank</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261223c">
+  <link rel="stylesheet" href="../css/styles.css?v=20261229d">
   <link rel="alternate" type="application/rss+xml" title="Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='90' font-family='serif' font-weight='bold' fill='%23d4a574'>♪</text></svg>">
   
@@ -523,7 +523,7 @@
     </div>
   </footer>
 
-  <script src="../data/articles.js?v=20261229b"></script>
+  <script src="../data/articles.js?v=20261229d"></script>
   <script>
     // Field Notes Archive Functionality
     const searchInput = document.getElementById('search-input');
@@ -575,7 +575,7 @@
       // Build image HTML
       let imageHTML = '<div class="article-card-image">📝</div>';
       if (featured.featured_image) {
-        imageHTML = `<div class="featured-article-image"><img src="${featured.featured_image}" alt="${featured.featured_image_alt || featured.title}" loading="lazy"></div>`;
+        imageHTML = `<div class="featured-article-image">${featured.webp ? '<picture style="display:contents"><source type="image/webp" sizes="(max-width: 700px) 94vw, 600px" srcset="' + featured.webp + '">' : ''}<img src="${featured.featured_image}" alt="${featured.featured_image_alt || featured.title}" fetchpriority="high">${featured.webp ? '</picture>' : ''}</div>`;
       }
       
       featuredArticleContainer.innerHTML = `
@@ -594,7 +594,7 @@
               <a href="${featured.preview_html}">${featured.title}</a>
             </h3>
             <p class="featured-article-excerpt">${featured.excerpt}</p>
-            <a href="${featured.preview_html}" class="featured-article-cta">Read Article →</a>
+            <a href="${featured.preview_html}" class="featured-article-cta" aria-label="Read Article – ${featured.title}">Read Article →</a>
           </div>
         </article>
       `;
@@ -637,7 +637,7 @@
         // Build image HTML
         let imageHTML = '<div class="article-card-image">📝</div>';
         if (article.featured_image) {
-          imageHTML = `<div class="article-card-image"><img src="${article.featured_image}" alt="${article.featured_image_alt || article.title}" loading="lazy"></div>`;
+          imageHTML = `<div class="article-card-image">${article.webp ? '<picture style="display:contents"><source type="image/webp" sizes="(max-width: 700px) 94vw, 600px" srcset="' + article.webp + '">' : ''}<img src="${article.featured_image}" alt="${article.featured_image_alt || article.title}" loading="lazy">${article.webp ? '</picture>' : ''}</div>`;
         }
         
         card.innerHTML = `
@@ -652,7 +652,7 @@
               <span>${new Date(article.publication_date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
               <span>${article.reading_time} min read</span>
             </div>
-            <a href="${article.preview_html}" class="article-card-read-more">Read Article →</a>
+            <a href="${article.preview_html}" class="article-card-read-more" aria-label="Read Article – ${article.title}">Read Article →</a>
           </div>
         `;
         
