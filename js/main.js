@@ -33,15 +33,15 @@ function initMobileMenu() {
 // Set active nav link based on current page
 function setActiveNavLink() {
   const navLinks = document.querySelectorAll('.nav-menu a');
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  
+  const normalize = path => path.replace(/(?:index)?\.html$/, '').replace(/\/$/, '') || '/';
+  const here = normalize(window.location.pathname);
   navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
+    const path = normalize(link.pathname);
+    const exact = path === here;
+    const parent = path === '/field-notes' && here.startsWith('/field-notes/');
+    link.classList.toggle('active', exact || parent);
+    if (exact || parent) link.setAttribute('aria-current', exact ? 'page' : 'location');
+    else link.removeAttribute('aria-current');
   });
 }
 

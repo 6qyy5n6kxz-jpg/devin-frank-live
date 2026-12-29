@@ -1,26 +1,26 @@
 // Field Notes articles metadata
 // Each article has a corresponding HTML file in /field-notes/ directory
-// Format: /field-notes/{slug}.html
+// Format: /field-notes/{slug}
 
 const articles = [
   {
     id: "why-im-buying-a-baritone-acoustic-guitar",
     slug: "why-im-buying-a-baritone-acoustic-guitar",
     title: "Why I'm Buying a Baritone Acoustic Guitar in 2027",
-    excerpt: "Some of my favorite songs are too high for me, and a capo or tuning down ruins the riff. Here's how I plan to get them back.",
-    description: "Some of my favorite songs are too high for me, and a capo or tuning down ruins the riff. Here's why a baritone acoustic guitar is my answer, and what's on my list.",
+    excerpt: "Some of my favorite songs are too high for me, and I want to keep the original riff. Here's how I plan to get them back.",
+    description: "Some of my favorite songs are too high for me, and I want to keep the original riff. Here's why a baritone acoustic guitar is my answer, and what's on my list.",
     category: "Gear & Technology",
     subcategories: ["Guitars", "Singing"],
     featured_image: "/images/articles/devin-frank-acoustic-guitar.jpg",
     featured_image_alt: "Devin Frank singing and playing an acoustic guitar",
     author: "Devin Frank",
     publication_date: "2026-12-23",
-    updated_date: null,
+    updated_date: "2026-12-29",
     reading_time: 6,
     keywords: ["baritone acoustic guitar", "baritone guitar capo chart", "singing in a lower key", "Alvarez AEBT70ce", "Guild BT-258E", "Furch baritone"],
     related_gear: ["taylor-gs-mini-e-koa-plus"],
     related_articles: ["ev-evolve-50m-review", "your-setlist-shouldnt-survive-the-audience"],
-    preview_html: "/field-notes/why-im-buying-a-baritone-acoustic-guitar.html"
+    preview_html: "/field-notes/why-im-buying-a-baritone-acoustic-guitar"
   },
 
   {
@@ -40,7 +40,7 @@ const articles = [
     keywords: ["Allen & Heath CQ-20B review", "virtual soundcheck", "SD card multitrack recording", "digital mixer", "live sound"],
     related_gear: ["allen-heath-cq-20b"],
     related_articles: ["ev-evolve-50m-review"],
-    preview_html: "/field-notes/allen-heath-cq-20b-virtual-soundcheck-review.html"
+    preview_html: "/field-notes/allen-heath-cq-20b-virtual-soundcheck-review"
   },
 
   {
@@ -60,7 +60,7 @@ const articles = [
     keywords: ["EVOLVE 50M review", "Electro-Voice", "column PA", "portable PA", "solo musician", "acoustic duo", "live sound"],
     related_gear: ["ev-evolve-50m", "allen-heath-cq-20b"],
     related_articles: ["what-venues-actually-want", "your-setlist-shouldnt-survive-the-audience"],
-    preview_html: "/field-notes/ev-evolve-50m-review.html"
+    preview_html: "/field-notes/ev-evolve-50m-review"
   },
 
   {
@@ -93,14 +93,14 @@ const articles = [
     ],
     related_gear: [],
     related_articles: [],
-    preview_html: "/field-notes/your-setlist-shouldnt-survive-the-audience.html"
+    preview_html: "/field-notes/your-setlist-shouldnt-survive-the-audience"
   },
   {
     id: "what-venues-actually-want",
     slug: "what-venues-actually-want",
     title: "What Venues Actually Want From Musicians",
-    excerpt: "I've stood on both sides of the stage—as a musician, sound engineer, venue owner, and customer. Here's what every working musician should know about what venues actually want.",
-    description: "After 15 years away from music and years working as a sound engineer and venue owner, I've gained a unique perspective on what venues really want from live musicians—and it's bigger than just playing the right notes.",
+    excerpt: "I've stood on both sides of the stage—as a musician, sound engineer, venue operator, and customer. Here's what every working musician should know about what venues actually want.",
+    description: "After 15 years away from music and years working as a sound engineer and venue operator, I've gained a unique perspective on what venues really want from live musicians—and it's bigger than just playing the right notes.",
     category: "Live Performance",
     subcategories: ["Gig Tips", "Professional Development", "Music Business"],
     featured_image: "/images/articles/what-venues-actually-want-from-musicians.jpg",
@@ -125,7 +125,7 @@ const articles = [
     ],
     related_gear: [],
     related_articles: [],
-    preview_html: "/field-notes/what-venues-actually-want.html"
+    preview_html: "/field-notes/what-venues-actually-want"
   }
 ];
 
