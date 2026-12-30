@@ -1,20 +1,8 @@
 // Song repertoire data for Devin Frank Live
 // Mirrors the song library in the Setlist Stage app (stage.achangeofplansmusic.com).
-// Style tags follow the app's signature shows. Edit the app first, then this file.
+// Rebuilt automatically by .github/workflows/sync-songs.yml: change songs in the app, not here.
 
 const songs = [
-  {
-    "title": "Home for the Holidays",
-    "artist": "Perry Como",
-    "instruments": [
-      "piano"
-    ],
-    "decade": "50s & 60s",
-    "tags": [
-      "holiday"
-    ],
-    "status": "solo-ready"
-  },
   {
     "title": "10,000 Reasons",
     "artist": "Misc",
@@ -1625,6 +1613,18 @@ const songs = [
     "decade": "Timeless",
     "tags": [
       "worship"
+    ],
+    "status": "solo-ready"
+  },
+  {
+    "title": "Home for the Holidays",
+    "artist": "Perry Como",
+    "instruments": [
+      "piano"
+    ],
+    "decade": "50s & 60s",
+    "tags": [
+      "holiday"
     ],
     "status": "solo-ready"
   },
